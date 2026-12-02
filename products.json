@@ -1,0 +1,80 @@
+{
+  "store": {
+    "brand_name": "Jig and Hearth Woodworks",
+    "initials": "JH",
+    "tagline": "Handcrafted small-batch home decor, candle holders, and functional accent pieces built in Grayson, Georgia.",
+    "location": "Snellville, GA",
+    "contact_email": "orders@jigandhearth.com",
+    "venmo_handle": "@JigAndHearth",
+    "etsy_url": "https://www.etsy.com/shop/JigAndHearthWoodworks",
+    "shipping_flat_rate": 9.50,
+    "free_shipping_threshold": 65.00
+  },
+  "products": [
+    {
+      "id": "Christmas Candle Trio",
+      "name": "Three-Candle Christmas Centerpiece",
+      "category": "Holiday Decor",
+      "price": 20.00,
+      "dimensions": "14\" L × 4.5\" W × 2.25\" H",
+      "finish": "Charred grain with multi-tone stain & satin poly",
+      "in_stock": true,
+      "featured": true,
+      "image": "images/christmas_candles",
+      "description": "Torch-charred wood grain finished in warm multi-color stains to highlight natural cathedral patterns. Sized for standard tealights or votives.",
+      "payment_link": ""
+    },
+    {
+      "id": "pour-over-stand",
+      "name": "Hardwood Pour-Over Coffee Stand",
+      "category": "Kitchen & Coffee",
+      "price": 46.00,
+      "dimensions": "7.5\" L × 6\" W × 8.5\" H",
+      "finish": "Beech & walnut with food-safe oil-wax",
+      "in_stock": true,
+      "featured": true,
+      "image": "images/pour-over-stand.jpg",
+      "description": "Mortised upright stand engineered to clear standard mugs and carafes with a recessed drip tray.",
+      "payment_link": ""
+    },
+    {
+      "id": "pedestal-riser",
+      "name": "Farmhouse Countertop Display Riser",
+      "category": "Home Decor",
+      "price": 32.00,
+      "dimensions": "12\" L × 7\" W × 3.5\" H",
+      "finish": "Distressed provincial stain & matte clear coat",
+      "in_stock": true,
+      "featured": false,
+      "image": "images/display-riser.jpg",
+      "description": "Elevated display stand for soaps, small plants, or kitchen jars. Built with glued-and-pinned dado joinery.",
+      "payment_link": ""
+    },
+    {
+      "id": "holiday-trees-set",
+      "name": "Layered Wood Tabletop Christmas Trees (Set of 3)",
+      "category": "Seasonal",
+      "price": 34.00,
+      "dimensions": "Heights: 6\", 8.5\", and 11\"",
+      "finish": "Natural maple, cedar & weathered gray",
+      "in_stock": true,
+      "featured": false,
+      "image": "images/holiday-trees.jpg",
+      "description": "Trio of freestanding silhouette trees cut on the bandsaw with routed bevel edges.",
+      "payment_link": ""
+    },
+    {
+      "id": "cedar-dog-steps",
+      "name": "Custom Cedar Pet Steps",
+      "category": "Custom Orders",
+      "price": 85.00,
+      "dimensions": "18\" W × 22\" D × 16\" H (3-Step)",
+      "finish": "Natural aromatic red cedar, sanded smooth",
+      "in_stock": false,
+      "featured": false,
+      "image": "images/cedar-dog-steps.jpg",
+      "description": "Sturdy, lightweight cedar steps built to order for couches and beds. Local pickup in Grayson/Snellville recommended.",
+      "payment_link": ""
+    }
+  ]
+}

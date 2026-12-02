@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ BRAND_NAME }} | Handcrafted Wood Decor</title>
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --surface: #fffdf9;
+      --surface-alt: #efe7da;
+      --ink: #241911;
+      --muted: #665547;
+      --accent: #7c3f1d;
+      --accent-dark: #582a11;
+      --border: #dccfbe;
+      --success: #2f5d3a;
+      --radius: 10px;
+      --shadow: 0 6px 20px rgba(36, 25, 17, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.55rem 0.95rem;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .hero {
+      max-width: 1120px;
+      margin: 1.5rem auto;
+      padding: 2.25rem 1.75rem;
+      background: linear-gradient(135deg, #efe4d2 0%, #e4d2b7 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero p { color: var(--muted); max-width: 54ch; margin-bottom: 1.15rem; }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      background: rgba(255, 253, 249, 0.75);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 0.5rem 1.25rem 3.5rem; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .card-media {
+      aspect-ratio: 4 / 3;
+      background: #e9decb;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tag-pill {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      background: rgba(36, 25, 17, 0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .tag-pill.custom { background: var(--accent); }
+
+    .card-body {
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-title { font-family: Georgia, serif; font-size: 1.08rem; }
+    .card-price { font-weight: 700; color: var(--accent-dark); font-size: 1.05rem; }
+    .card-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; }
+
+    .card-specs {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 0.5rem 0.65rem;
+      border-radius: 6px;
+      margin-top: auto;
+      margin-bottom: 0.85rem;
+    }
+
+    .custom-banner {
+      margin-top: 2.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.75rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 14, 9, 0.48);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: min(420px, 100vw);
+      background: var(--surface);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-items { flex: 1; padding: 0.85rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .qty-controls { display: flex; align-items: center; gap: 0.35rem; }
+    .qty-controls button {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .checkout-box {
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .checkout-box input, .checkout-box select, .checkout-box textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: var(--bg);
+    }
+
+    .summary-line { display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .summary-total { font-weight: 700; font-size: 1.05rem; border-top: 1px solid var(--border); padding-top: 0.45rem; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="brand">
+      <!-- If you add your PNG logo at assets/logo.png, swap it in here -->
+      <svg width="46" height="46" viewBox="0 0 120 120" aria-label="JH Brand Emblem">
+        <defs>
+          <radialGradient id="beechGrain" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#f2dec0"/>
+            <stop offset="100%" stop-color="#cfa976"/>
+          </radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#beechGrain)" stroke="#4a2810" stroke-width="4"/>
+        <circle cx="60" cy="60" r="49" fill="none" stroke="#6b3b18" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <!-- Wood-burned cursive JH -->
+        <text x="60" y="64" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="38" fill="#3b1d0a">JH</text>
+        <!-- Hand plane & crossed tool accents -->
+        <rect x="44" y="75" width="32" height="7" rx="2" fill="#582a11"/>
+        <polygon points="56,75 63,67 67,69 61,75" fill="#3b1d0a"/>
+        <line x1="34" y1="86" x2="50" y2="96" stroke="#3b1d0a" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="86" y1="86" x2="70" y2="96" stroke="#3b1d0a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <span class="brand-title">{{ BRAND_NAME }}</span>
+        <span class="brand-sub">Handcrafted in {{ LOCATION }}</span>
+      </div>
+    </a>
+
+    <div class="nav-actions">
+      <a href="{{ ETSY_URL }}" target="_blank" rel="noopener" class="btn">Etsy Shop</a>
+      <button class="btn btn-primary" onclick="toggleCart(true)">
+        Cart (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="hero-badge">Small-Batch Workshop</span>
+    <h1>Warm Grain, Honest Joinery, Built to Last.</h1>
+    <p>{{ TAGLINE }}</p>
+    <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+      <a href="#catalog" class="btn btn-primary">Browse Available Pieces</a>
+      <a href="#custom-work" class="btn">Request a Custom Build</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <svg width="110" height="110" viewBox="0 0 120 120" style="margin-bottom:0.5rem;">
+      <circle cx="60" cy="60" r="55" fill="#ebd3b0" stroke="#4a2810" stroke-width="3.5"/>
+      <text x="60" y="63" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="36" fill="#3b1d0a">{{ INITIALS }}</text>
+      <rect x="42" y="74" width="36" height="8" rx="2" fill="#582a11"/>
+      <polygon points="55,74 63,65 68,68 61,74" fill="#3b1d0a"/>
+    </svg>
+    <div style="font-family:Georgia, serif; font-weight:700;">{{ BRAND_NAME }}</div>
+    <div style="font-size:0.84rem; color:var(--muted); margin-top:0.25rem;">
+      Free local pickup in {{ LOCATION }} or flat-rate shipping ($<span id="ship-rate-label"></span>, free over $<span id="free-ship-label"></span>).
+    </div>
+  </div>
+</section>
+
+<main id="catalog">
+  <div class="toolbar">
+    <div class="filters" id="category-filters"></div>
+    <div style="font-size:0.85rem; color:var(--muted);">
+      Showing <strong id="visible-count">0</strong> pieces
+    </div>
+  </div>
+
+  <div class="grid" id="product-grid">
+    {{ PRODUCT_CARDS_HTML }}
+  </div>
+
+  <section class="custom-banner" id="custom-work">
+    <div>
+      <h2 style="font-family:Georgia, serif; font-size:1.35rem; margin-bottom:0.25rem;">Need Custom Dimensions or Stain?</h2>
+      <p style="color:var(--muted); font-size:0.92rem;">Send over your measurements, wood species preference, or finish idea for a workshop quote.</p>
+    </div>
+    <a class="btn btn-primary" href="mailto:{{ CONTACT_EMAIL }}?subject=Custom%20Woodworking%20Inquiry%20-%20Jig%20and%20Hearth">
+      Email Workshop Quote
+    </a>
+  </section>
+</main>
+
+<footer>
+  <p><strong>{{ BRAND_NAME }}</strong> &bull; {{ LOCATION }} &bull; Venmo: {{ VENMO_HANDLE }}</p>
+  <p style="margin-top:0.35rem;">Built with Python &amp; HTML &bull; Hosted on GitHub Pages</p>
+</footer>
+
+<!-- Slide-Out Cart Drawer -->
+<div class="drawer-backdrop" id="cart-drawer" onclick="if(event.target===this) toggleCart(false)">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h3 style="font-family:Georgia, serif;">Your Workshop Order</h3>
+      <button class="btn" onclick="toggleCart(false)">Close</button>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="checkout-box">
+      <label style="font-size:0.82rem; font-weight:600;">Delivery Method</label>
+      <select id="delivery-method" onchange="renderCart()">
+        <option value="pickup">Local Pickup ({{ LOCATION }}) — Free</option>
+        <option value="shipping">Standard Shipping</option>
+      </select>
+
+      <input type="text" id="cust-name" placeholder="Your Name" />
+      <input type="email" id="cust-email" placeholder="Your Email (for tracking/pickup time)" />
+      <textarea id="cust-notes" rows="2" placeholder="Stain notes, pickup day preference, or shipping address..."></textarea>
+
+      <div class="summary-line"><span>Subtotal</span><span id="sub-total">$0.00</span></div>
+      <div class="summary-line"><span>Shipping</span><span id="ship-total">$0.00</span></div>
+      <div class="summary-line summary-total"><span>Total</span><span id="grand-total">$0.00</span></div>
+
+      <button class="btn btn-primary" style="justify-content:center;" onclick="checkoutEmail()">
+        Send Order via Email
+      </button>
+      <button class="btn" style="justify-content:center;" onclick="checkoutVenmo()">
+        Pay with Venmo ({{ VENMO_HANDLE }})
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORE_DATA = {{ STORE_JSON }};
+  let cart = JSON.parse(localStorage.getItem("jh_cart") || "[]");
+  let activeCategory = "All";
+
+  document.getElementById("ship-rate-label").textContent = STORE_DATA.store.shipping_flat_rate.toFixed(2);
+  document.getElementById("free-ship-label").textContent = STORE_DATA.store.free_shipping_threshold.toFixed(0);
+
+  function initFilters() {
+    const categories = ["All", ...new Set(STORE_DATA.products.map(p => p.category))];
+    const container = document.getElementById("category-filters");
+    container.innerHTML = categories.map(cat => `
+      <button class="filter-btn ${cat === activeCategory ? 'active' : ''}" onclick="setFilter('${cat}')">
+        ${cat}
+      </button>
+    `).join("");
+    applyFilter();
+  }
+
+  function setFilter(cat) {
+    activeCategory = cat;
+    initFilters();
+  }
+
+  function applyFilter() {
+    const cards = document.querySelectorAll(".card");
+    let shown = 0;
+    cards.forEach(card => {
+      const match = activeCategory === "All" || card.dataset.category === activeCategory;
+      card.style.display = match ? "flex" : "none";
+      if (match) shown++;
+    });
+    document.getElementById("visible-count").textContent = shown;
+  }
+
+  function addToCart(productId) {
+    const existing = cart.find(item => item.id === productId);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id: productId, qty: 1 });
+    }
+    saveCart();
+    toggleCart(true);
+  }
+
+  function updateQty(productId, delta) {
+    const item = cart.find(i => i.id === productId);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      cart = cart.filter(i => i.id !== productId);
+    }
+    saveCart();
+  }
+
+  function saveCart() {
+    localStorage.setItem("jh_cart", JSON.stringify(cart));
+    renderCart();
+  }
+
+  function toggleCart(open) {
+    document.getElementById("cart-drawer").classList.toggle("open", open);
+    if (open) renderCart();
+  }
+
+  function getTotals() {
+    let subtotal = 0;
+    cart.forEach(entry => {
+      const prod = STORE_DATA.products.find(p => p.id === entry.id);
+      if (prod) subtotal += prod.price * entry.qty;
+    });
+    const method = document.getElementById("delivery-method").value;
+    let shipping = 0;
+    if (method === "shipping" && subtotal > 0 && subtotal < STORE_DATA.store.free_shipping_threshold) {
+      shipping = STORE_DATA.store.shipping_flat_rate;
+    }
+    return { subtotal, shipping, total: subtotal + shipping };
+  }
+
+  function renderCart() {
+    const count = cart.reduce((sum, i) => sum + i.qty, 0);
+    document.getElementById("cart-count").textContent = count;
+
+    const list = document.getElementById("cart-items");
+    if (cart.length === 0) {
+      list.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Your cart is currently empty.</p>`;
+    } else {
+      list.innerHTML = cart.map(entry => {
+        const prod = STORE_DATA.products.find(p => p.id === entry.id);
+        if (!prod) return "";
+        return `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:600; font-size:0.92rem;">${prod.name}</div>
+              <div style="font-size:0.82rem; color:var(--muted);">$${prod.price.toFixed(2)} each</div>
+            </div>
+            <div class="qty-controls">
+              <button onclick="updateQty('${prod.id}', -1)">-</button>
+              <span>${entry.qty}</span>
+              <button onclick="updateQty('${prod.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const { subtotal, shipping, total } = getTotals();
+    document.getElementById("sub-total").textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById("ship-total").textContent = shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`;
+    document.getElementById("grand-total").textContent = `$${total.toFixed(2)}`;
+  }
+
+  function buildOrderSummary() {
+    const { subtotal, shipping, total } = getTotals();
+    const lines = cart.map(entry => {
+      const prod = STORE_DATA.products.find(p => p.id === entry.id);
+      return `- ${entry.qty}x ${prod.name} ($${(prod.price * entry.qty).toFixed(2)})`;
+    });
+    const method = document.getElementById("delivery-method").value === "pickup" ? "Local Pickup" : "Shipping";
+    const name = document.getElementById("cust-name").value || "Not provided";
+    const email = document.getElementById("cust-email").value || "Not provided";
+    const notes = document.getElementById("cust-notes").value || "None";
+
+    return [
+      `Order for ${STORE_DATA.store.brand_name}`,
+      `Customer: ${name} (${email})`,
+      `Delivery: ${method}`,
+      ``,
+      `Items:`,
+      ...lines,
+      ``,
+      `Subtotal: $${subtotal.toFixed(2)}`,
+      `Shipping: $${shipping.toFixed(2)}`,
+      `Total: $${total.toFixed(2)}`,
+      `Notes: ${notes}`
+    ].join("\n");
+  }
+
+  function checkoutEmail() {
+    if (cart.length === 0) return alert("Add at least one item to your cart first.");
+    const subject = encodeURIComponent(`New Order - ${STORE_DATA.store.brand_name}`);
+    const body = encodeURIComponent(buildOrderSummary());
+    window.location.href = `mailto:${STORE_DATA.store.contact_email}?subject=${subject}&body=${body}`;
+  }
+
+  function checkoutVenmo() {
+    if (cart.length === 0) return alert("Add at least one item to your cart first.");
+    const { total } = getTotals();
+    const handle = STORE_DATA.store.venmo_handle.replace(/^@/, "");
+    const note = encodeURIComponent(`${STORE_DATA.store.brand_name} Order ($${total.toFixed(2)})`);
+    window.open(`https://venmo.com/${handle}?txn=pay&amount=${total.toFixed(2)}&note=${note}`, "_blank");
+  }
+
+  initFilters();
+  renderCart();
+</script>
+</body>
+</html>

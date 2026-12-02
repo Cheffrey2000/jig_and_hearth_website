@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jig and Hearth Woodworks | Handcrafted Wood Decor</title>
+  <link rel="icon" type="image/jpeg" href="assets/hammer_and_chisel.jpg" />
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --surface: #fffdf9;
+      --surface-alt: #efe7da;
+      --ink: #241911;
+      --muted: #665547;
+      --accent: #7c3f1d;
+      --accent-dark: #582a11;
+      --border: #dccfbe;
+      --success: #2f5d3a;
+      --radius: 10px;
+      --shadow: 0 6px 20px rgba(36, 25, 17, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.55rem 0.95rem;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .hero {
+      max-width: 1120px;
+      margin: 1.5rem auto 0;
+      padding: 2.25rem 1.75rem;
+      background: linear-gradient(135deg, #efe4d2 0%, #e4d2b7 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero p { color: var(--muted); max-width: 54ch; margin-bottom: 1.15rem; }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      background: rgba(255, 253, 249, 0.75);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .section-divider {
+      max-width: 1120px;
+      margin: 1.75rem auto 0.5rem;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-divider img {
+      height: 38px;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 0.5rem 1.25rem 3.5rem; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .card-media {
+      aspect-ratio: 4 / 3;
+      background: #e9decb;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tag-pill {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      background: rgba(36, 25, 17, 0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+
+    .tag-pill.custom { background: var(--accent); }
+
+    .card-body {
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-title { font-family: Georgia, serif; font-size: 1.08rem; }
+    .card-price { font-weight: 700; color: var(--accent-dark); font-size: 1.05rem; }
+    .card-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; }
+
+    .card-specs {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 0.5rem 0.65rem;
+      border-radius: 6px;
+      margin-top: auto;
+      margin-bottom: 0.85rem;
+    }
+
+    .shop-highlights {
+      margin-top: 2.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .highlight-item img {
+      height: 46px;
+      width: auto;
+      flex-shrink: 0;
+      mix-blend-mode: multiply;
+    }
+
+    .highlight-item h3 {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .highlight-item p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .custom-banner {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.75rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 14, 9, 0.48);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: min(420px, 100vw);
+      background: var(--surface);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-items { flex: 1; padding: 0.85rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .qty-controls { display: flex; align-items: center; gap: 0.35rem; }
+    .qty-controls button {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .checkout-box {
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .checkout-box input, .checkout-box select, .checkout-box textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: var(--bg);
+    }
+
+    .summary-line { display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .summary-total { font-weight: 700; font-size: 1.05rem; border-top: 1px solid var(--border); padding-top: 0.45rem; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="brand">
+      <img
+        src="assets/logo.png"
+        alt="Jig and Hearth Woodworks logo"
+        style="width:48px; height:48px; object-fit:contain; border-radius:6px; display:block;"
+      />
+      <div>
+        <span class="brand-title">Jig and Hearth Woodworks</span>
+        <span class="brand-sub">Handcrafted in Grayson &amp; Snellville, GA</span>
+      </div>
+    </a>
+
+    <div class="nav-actions">
+      <a href="https://www.etsy.com/shop/JigAndHearthWoodworks" target="_blank" rel="noopener" class="btn">Etsy Shop</a>
+      <button class="btn btn-primary" onclick="toggleCart(true)">
+        Cart (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="hero-badge">Small-Batch Workshop</span>
+    <h1>Warm Grain, Honest Joinery, Built to Last.</h1>
+    <p id="hero-tagline">Handcrafted small-batch home decor, candle holders, and functional accent pieces built in Grayson, Georgia.</p>
+    <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+      <a href="#catalog" class="btn btn-primary">Browse Available Pieces</a>
+      <a href="#custom-work" class="btn">Request a Custom Build</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <img
+      src="assets/banner.jpg"
+      alt="Jig and Hearth Woodworks banner"
+      style="width:100%; height:auto; max-height:220px; object-fit:cover; border-radius:8px; display:block; margin-bottom:0.65rem;"
+    />
+    <div style="font-size:0.84rem; color:var(--muted);">
+      Free local pickup in Grayson &amp; Snellville, GA or flat-rate shipping ($<span id="ship-rate-label"></span>, free over $<span id="free-ship-label"></span>).
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true">
+  <img src="assets/plane.jpg" alt="Hand plane icon divider" />
+</div>
+
+<main id="catalog">
+  <div class="toolbar">
+    <div class="filters" id="category-filters"></div>
+    <div style="font-size:0.85rem; color:var(--muted);">
+      Showing <strong id="visible-count">0</strong> pieces
+    </div>
+  </div>
+
+  <div class="grid" id="product-grid">
+    <article class="card" data-category="Candle Holders">
+      <div class="card-media">
+        <span class="tag-pill">Ready to Ship</span>
+        <svg width="100%" height="100%" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="240" fill="#e5d3b7"/>
+          <path d="M0 40 Q160 25 320 45 M0 95 Q160 115 320 90 M0 165 Q160 145 320 175"
+                stroke="#cfa976" stroke-width="3" fill="none" opacity="0.6"/>
+          <text x="160" y="118" text-anchor="middle" font-family="Georgia, serif"
+                font-size="16" font-weight="bold" fill="#4a2810">Shou Sugi Ban Three-Candle Centerpiece</text>
+          <text x="160" y="140" text-anchor="middle" font-family="sans-serif"
+                font-size="11" fill="#6b3b18">Add photo at images/shou-sugi-trio.jpg</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <h3 class="card-title">Shou Sugi Ban Three-Candle Centerpiece</h3>
+          <span class="card-price">$38.00</span>
+        </div>
+        <p class="card-desc">Torch-charred wood grain finished in warm multi-color stains to highlight natural cathedral patterns. Sized for standard tealights or votives.</p>
+        <div class="card-specs">
+          <div><strong>Size:</strong> 14&quot; L × 4.5&quot; W × 2.25&quot; H</div>
+          <div><strong>Finish:</strong> Charred grain with multi-tone stain &amp; satin poly</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addToCart('shou-sugi-trio')">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="card" data-category="Kitchen &amp; Coffee">
+      <div class="card-media">
+        <span class="tag-pill">Ready to Ship</span>
+        <svg width="100%" height="100%" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="240" fill="#e5d3b7"/>
+          <path d="M0 40 Q160 25 320 45 M0 95 Q160 115 320 90 M0 165 Q160 145 320 175"
+                stroke="#cfa976" stroke-width="3" fill="none" opacity="0.6"/>
+          <text x="160" y="118" text-anchor="middle" font-family="Georgia, serif"
+                font-size="16" font-weight="bold" fill="#4a2810">Hardwood Pour-Over Coffee Stand</text>
+          <text x="160" y="140" text-anchor="middle" font-family="sans-serif"
+                font-size="11" fill="#6b3b18">Add photo at images/pour-over-stand.jpg</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <h3 class="card-title">Hardwood Pour-Over Coffee Stand</h3>
+          <span class="card-price">$46.00</span>
+        </div>
+        <p class="card-desc">Mortised upright stand engineered to clear standard mugs and carafes with a recessed drip tray.</p>
+        <div class="card-specs">
+          <div><strong>Size:</strong> 7.5&quot; L × 6&quot; W × 8.5&quot; H</div>
+          <div><strong>Finish:</strong> Beech &amp; walnut with food-safe oil-wax</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addToCart('pour-over-stand')">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="card" data-category="Home Decor">
+      <div class="card-media">
+        <span class="tag-pill">Ready to Ship</span>
+        <svg width="100%" height="100%" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="240" fill="#e5d3b7"/>
+          <path d="M0 40 Q160 25 320 45 M0 95 Q160 115 320 90 M0 165 Q160 145 320 175"
+                stroke="#cfa976" stroke-width="3" fill="none" opacity="0.6"/>
+          <text x="160" y="118" text-anchor="middle" font-family="Georgia, serif"
+                font-size="16" font-weight="bold" fill="#4a2810">Farmhouse Countertop Display Riser</text>
+          <text x="160" y="140" text-anchor="middle" font-family="sans-serif"
+                font-size="11" fill="#6b3b18">Add photo at images/display-riser.jpg</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <h3 class="card-title">Farmhouse Countertop Display Riser</h3>
+          <span class="card-price">$32.00</span>
+        </div>
+        <p class="card-desc">Elevated display stand for soaps, small plants, or kitchen jars. Built with glued-and-pinned dado joinery.</p>
+        <div class="card-specs">
+          <div><strong>Size:</strong> 12&quot; L × 7&quot; W × 3.5&quot; H</div>
+          <div><strong>Finish:</strong> Distressed provincial stain &amp; matte clear coat</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addToCart('pedestal-riser')">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="card" data-category="Seasonal">
+      <div class="card-media">
+        <span class="tag-pill">Ready to Ship</span>
+        <svg width="100%" height="100%" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="240" fill="#e5d3b7"/>
+          <path d="M0 40 Q160 25 320 45 M0 95 Q160 115 320 90 M0 165 Q160 145 320 175"
+                stroke="#cfa976" stroke-width="3" fill="none" opacity="0.6"/>
+          <text x="160" y="118" text-anchor="middle" font-family="Georgia, serif"
+                font-size="16" font-weight="bold" fill="#4a2810">Layered Wood Tabletop Christmas Trees (Set of 3)</text>
+          <text x="160" y="140" text-anchor="middle" font-family="sans-serif"
+                font-size="11" fill="#6b3b18">Add photo at images/holiday-trees.jpg</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <h3 class="card-title">Layered Wood Tabletop Christmas Trees (Set of 3)</h3>
+          <span class="card-price">$34.00</span>
+        </div>
+        <p class="card-desc">Trio of freestanding silhouette trees cut on the bandsaw with routed bevel edges.</p>
+        <div class="card-specs">
+          <div><strong>Size:</strong> Heights: 6&quot;, 8.5&quot;, and 11&quot;</div>
+          <div><strong>Finish:</strong> Natural maple, cedar &amp; weathered gray</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addToCart('holiday-trees-set')">Add to Cart</button>
+      </div>
+    </article>
+
+    <article class="card" data-category="Custom Orders">
+      <div class="card-media">
+        <span class="tag-pill custom">Made to Order</span>
+        <svg width="100%" height="100%" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="240" fill="#e5d3b7"/>
+          <path d="M0 40 Q160 25 320 45 M0 95 Q160 115 320 90 M0 165 Q160 145 320 175"
+                stroke="#cfa976" stroke-width="3" fill="none" opacity="0.6"/>
+          <text x="160" y="118" text-anchor="middle" font-family="Georgia, serif"
+                font-size="16" font-weight="bold" fill="#4a2810">Custom Cedar Pet Steps</text>
+          <text x="160" y="140" text-anchor="middle" font-family="sans-serif"
+                font-size="11" fill="#6b3b18">Add photo at images/cedar-dog-steps.jpg</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <h3 class="card-title">Custom Cedar Pet Steps</h3>
+          <span class="card-price">$85.00</span>
+        </div>
+        <p class="card-desc">Sturdy, lightweight cedar steps built to order for couches and beds. Local pickup in Grayson/Snellville recommended.</p>
+        <div class="card-specs">
+          <div><strong>Size:</strong> 18&quot; W × 22&quot; D × 16&quot; H (3-Step)</div>
+          <div><strong>Finish:</strong> Natural aromatic red cedar, sanded smooth</div>
+        </div>
+        <button class="btn" style="width:100%; justify-content:center;" onclick="addToCart('cedar-dog-steps')">Request Custom Build</button>
+      </div>
+    </article>
+  </div>
+
+  <section class="shop-highlights" aria-label="Workshop highlights">
+    <div class="highlight-item">
+      <img src="assets/plane.jpg" alt="Hand plane workshop icon" />
+      <div>
+        <h3>Small-Batch &amp; Hand-Finished</h3>
+        <p>Shaped, sanded, and finished in small batches with attention to grain and joinery.</p>
+      </div>
+    </div>
+    <div class="highlight-item">
+      <img src="assets/hammer_and_chisel.jpg" alt="Crossed hammer and chisel workshop icon" />
+      <div>
+        <h3>Custom Sizing &amp; Local Pickup</h3>
+        <p>Built to your dimensions with free local pickup in Grayson &amp; Snellville, GA.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="custom-banner" id="custom-work">
+    <div>
+      <h2 style="font-family:Georgia, serif; font-size:1.35rem; margin-bottom:0.25rem;">Need Custom Dimensions or Stain?</h2>
+      <p style="color:var(--muted); font-size:0.92rem;">Send over your measurements, wood species preference, or finish idea for a workshop quote.</p>
+    </div>
+    <a class="btn btn-primary" href="mailto:orders@jigandhearth.com?subject=Custom%20Woodworking%20Inquiry%20-%20Jig%20and%20Hearth">
+      Email Workshop Quote
+    </a>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Jig and Hearth Woodworks</strong> &bull; Grayson &amp; Snellville, GA &bull; Venmo: @JigAndHearth</p>
+  <p style="margin-top:0.35rem;">Built with Python &amp; HTML &bull; Hosted on GitHub Pages</p>
+</footer>
+
+<!-- Slide-Out Cart Drawer -->
+<div class="drawer-backdrop" id="cart-drawer" onclick="if(event.target===this) toggleCart(false)">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h3 style="font-family:Georgia, serif;">Your Workshop Order</h3>
+      <button class="btn" onclick="toggleCart(false)">Close</button>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="checkout-box">
+      <label style="font-size:0.82rem; font-weight:600;">Delivery Method</label>
+      <select id="delivery-method" onchange="renderCart()">
+        <option value="pickup">Local Pickup (Grayson &amp; Snellville, GA) — Free</option>
+        <option value="shipping">Standard Shipping</option>
+      </select>
+
+      <input type="text" id="cust-name" placeholder="Your Name" />
+      <input type="email" id="cust-email" placeholder="Your Email (for tracking/pickup time)" />
+      <textarea id="cust-notes" rows="2" placeholder="Stain notes, pickup day preference, or shipping address..."></textarea>
+
+      <div class="summary-line"><span>Subtotal</span><span id="sub-total">$0.00</span></div>
+      <div class="summary-line"><span>Shipping</span><span id="ship-total">$0.00</span></div>
+      <div class="summary-line summary-total"><span>Total</span><span id="grand-total">$0.00</span></div>
+
+      <button class="btn btn-primary" style="justify-content:center;" onclick="checkoutEmail()">
+        Send Order via Email
+      </button>
+      <button class="btn" style="justify-content:center;" onclick="checkoutVenmo()">
+        Pay with Venmo (@JigAndHearth)
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORE_DATA = {
+  "store": {
+    "brand_name": "Jig and Hearth Woodworks",
+    "initials": "JH",
+    "tagline": "Handcrafted small-batch home decor, candle holders, and functional accent pieces built in Grayson, Georgia.",
+    "location": "Grayson & Snellville, GA",
+    "contact_email": "orders@jigandhearth.com",
+    "venmo_handle": "@JigAndHearth",
+    "etsy_url": "https://www.etsy.com/shop/JigAndHearthWoodworks",
+    "shipping_flat_rate": 9.5,
+    "free_shipping_threshold": 65.0
+  },
+  "products": [
+    {
+      "id": "shou-sugi-trio",
+      "name": "Shou Sugi Ban Three-Candle Centerpiece",
+      "category": "Candle Holders",
+      "price": 38.0,
+      "dimensions": "14\" L \u00d7 4.5\" W \u00d7 2.25\" H",
+      "finish": "Charred grain with multi-tone stain & satin poly",
+      "in_stock": true,
+      "featured": true,
+      "image": "images/shou-sugi-trio.jpg",
+      "description": "Torch-charred wood grain finished in warm multi-color stains to highlight natural cathedral patterns. Sized for standard tealights or votives.",
+      "payment_link": ""
+    },
+    {
+      "id": "pour-over-stand",
+      "name": "Hardwood Pour-Over Coffee Stand",
+      "category": "Kitchen & Coffee",
+      "price": 46.0,
+      "dimensions": "7.5\" L \u00d7 6\" W \u00d7 8.5\" H",
+      "finish": "Beech & walnut with food-safe oil-wax",
+      "in_stock": true,
+      "featured": true,
+      "image": "images/pour-over-stand.jpg",
+      "description": "Mortised upright stand engineered to clear standard mugs and carafes with a recessed drip tray.",
+      "payment_link": ""
+    },
+    {
+      "id": "pedestal-riser",
+      "name": "Farmhouse Countertop Display Riser",
+      "category": "Home Decor",
+      "price": 32.0,
+      "dimensions": "12\" L \u00d7 7\" W \u00d7 3.5\" H",
+      "finish": "Distressed provincial stain & matte clear coat",
+      "in_stock": true,
+      "featured": false,
+      "image": "images/display-riser.jpg",
+      "description": "Elevated display stand for soaps, small plants, or kitchen jars. Built with glued-and-pinned dado joinery.",
+      "payment_link": ""
+    },
+    {
+      "id": "holiday-trees-set",
+      "name": "Layered Wood Tabletop Christmas Trees (Set of 3)",
+      "category": "Seasonal",
+      "price": 34.0,
+      "dimensions": "Heights: 6\", 8.5\", and 11\"",
+      "finish": "Natural maple, cedar & weathered gray",
+      "in_stock": true,
+      "featured": false,
+      "image": "images/holiday-trees.jpg",
+      "description": "Trio of freestanding silhouette trees cut on the bandsaw with routed bevel edges.",
+      "payment_link": ""
+    },
+    {
+      "id": "cedar-dog-steps",
+      "name": "Custom Cedar Pet Steps",
+      "category": "Custom Orders",
+      "price": 85.0,
+      "dimensions": "18\" W \u00d7 22\" D \u00d7 16\" H (3-Step)",
+      "finish": "Natural aromatic red cedar, sanded smooth",
+      "in_stock": false,
+      "featured": false,
+      "image": "images/cedar-dog-steps.jpg",
+      "description": "Sturdy, lightweight cedar steps built to order for couches and beds. Local pickup in Grayson/Snellville recommended.",
+      "payment_link": ""
+    }
+  ]
+};
+  let cart = JSON.parse(localStorage.getItem("jh_cart") || "[]");
+  let activeCategory = "All";
+
+  document.getElementById("hero-tagline").textContent = STORE_DATA.store.tagline;
+  document.getElementById("ship-rate-label").textContent = STORE_DATA.store.shipping_flat_rate.toFixed(2);
+  document.getElementById("free-ship-label").textContent = STORE_DATA.store.free_shipping_threshold.toFixed(0);
+
+  function initFilters() {
+    const categories = ["All", ...new Set(STORE_DATA.products.map(p => p.category))];
+    const container = document.getElementById("category-filters");
+    container.innerHTML = categories.map(cat => `
+      <button class="filter-btn ${cat === activeCategory ? 'active' : ''}" onclick="setFilter('${cat}')">
+        ${cat}
+      </button>
+    `).join("");
+    applyFilter();
+  }
+
+  function setFilter(cat) {
+    activeCategory = cat;
+    initFilters();
+  }
+
+  function applyFilter() {
+    const cards = document.querySelectorAll(".card");
+    let shown = 0;
+    cards.forEach(card => {
+      const match = activeCategory === "All" || card.dataset.category === activeCategory;
+      card.style.display = match ? "flex" : "none";
+      if (match) shown++;
+    });
+    document.getElementById("visible-count").textContent = shown;
+  }
+
+  function addToCart(productId) {
+    const existing = cart.find(item => item.id === productId);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id: productId, qty: 1 });
+    }
+    saveCart();
+    toggleCart(true);
+  }
+
+  function updateQty(productId, delta) {
+    const item = cart.find(i => i.id === productId);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      cart = cart.filter(i => i.id !== productId);
+    }
+    saveCart();
+  }
+
+  function saveCart() {
+    localStorage.setItem("jh_cart", JSON.stringify(cart));
+    renderCart();
+  }
+
+  function toggleCart(open) {
+    document.getElementById("cart-drawer").classList.toggle("open", open);
+    if (open) renderCart();
+  }
+
+  function getTotals() {
+    let subtotal = 0;
+    cart.forEach(entry => {
+      const prod = STORE_DATA.products.find(p => p.id === entry.id);
+      if (prod) subtotal += prod.price * entry.qty;
+    });
+    const method = document.getElementById("delivery-method").value;
+    let shipping = 0;
+    if (method === "shipping" && subtotal > 0 && subtotal < STORE_DATA.store.free_shipping_threshold) {
+      shipping = STORE_DATA.store.shipping_flat_rate;
+    }
+    return { subtotal, shipping, total: subtotal + shipping };
+  }
+
+  function renderCart() {
+    const count = cart.reduce((sum, i) => sum + i.qty, 0);
+    document.getElementById("cart-count").textContent = count;
+
+    const list = document.getElementById("cart-items");
+    if (cart.length === 0) {
+      list.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Your cart is currently empty.</p>`;
+    } else {
+      list.innerHTML = cart.map(entry => {
+        const prod = STORE_DATA.products.find(p => p.id === entry.id);
+        if (!prod) return "";
+        return `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:600; font-size:0.92rem;">${prod.name}</div>
+              <div style="font-size:0.82rem; color:var(--muted);">$${prod.price.toFixed(2)} each</div>
+            </div>
+            <div class="qty-controls">
+              <button onclick="updateQty('${prod.id}', -1)">-</button>
+              <span>${entry.qty}</span>
+              <button onclick="updateQty('${prod.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const { subtotal, shipping, total } = getTotals();
+    document.getElementById("sub-total").textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById("ship-total").textContent = shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`;
+    document.getElementById("grand-total").textContent = `$${total.toFixed(2)}`;
+  }
+
+  function buildOrderSummary() {
+    const { subtotal, shipping, total } = getTotals();
+    const lines = cart.map(entry => {
+      const prod = STORE_DATA.products.find(p => p.id === entry.id);
+      return `- ${entry.qty}x ${prod.name} ($${(prod.price * entry.qty).toFixed(2)})`;
+    });
+    const method = document.getElementById("delivery-method").value === "pickup" ? "Local Pickup" : "Shipping";
+    const name = document.getElementById("cust-name").value || "Not provided";
+    const email = document.getElementById("cust-email").value || "Not provided";
+    const notes = document.getElementById("cust-notes").value || "None";
+
+    return [
+      `Order for ${STORE_DATA.store.brand_name}`,
+      `Customer: ${name} (${email})`,
+      `Delivery: ${method}`,
+      ``,
+      `Items:`,
+      ...lines,
+      ``,
+      `Subtotal: $${subtotal.toFixed(2)}`,
+      `Shipping: $${shipping.toFixed(2)}`,
+      `Total: $${total.toFixed(2)}`,
+      `Notes: ${notes}`
+    ].join("\n");
+  }
+
+  function checkoutEmail() {
+    if (cart.length === 0) return alert("Add at least one item to your cart first.");
+    const subject = encodeURIComponent(`New Order - ${STORE_DATA.store.brand_name}`);
+    const body = encodeURIComponent(buildOrderSummary());
+    window.location.href = `mailto:${STORE_DATA.store.contact_email}?subject=${subject}&body=${body}`;
+  }
+
+  function checkoutVenmo() {
+    if (cart.length === 0) return alert("Add at least one item to your cart first.");
+    const { total } = getTotals();
+    const handle = STORE_DATA.store.venmo_handle.replace(/^@/, "");
+    const note = encodeURIComponent(`${STORE_DATA.store.brand_name} Order ($${total.toFixed(2)})`);
+    window.open(`https://venmo.com/${handle}?txn=pay&amount=${total.toFixed(2)}&note=${note}`, "_blank");
+  }
+
+  initFilters();
+  renderCart();
+</script>
+</body>
+</html>
